@@ -11,7 +11,6 @@ Staging and planning workspace for marketing work, strategy to execution. See `R
 - Build assets under `<slug>/assets/<channel>/` and follow that channel's `channels/<channel>/README.md` (spec, QA) and `CLAUDE.md` (rules). Blog assets must match the blog's edition format so promotion is a copy.
 - Multi-channel projects share one strategy and message hierarchy; adapt the message per channel, don't invent new ones.
 - Don't edit projects in `07-scheduled/` or `08-live/`; send back to `05-production/` (and re-review) or log a correction in `launch-log.md`.
-- `monthly/` is legacy; leave it alone unless asked.
 - Don't create pull requests unless asked.
 
 ## Conventions

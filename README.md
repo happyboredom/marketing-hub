@@ -57,5 +57,4 @@ The blog is the only channel with a scripted publish. Put the edition in `<slug>
 ## Other
 
 - `channels/` – per-channel specs, QA, rules
-- `monthly/` – legacy 2023 email-newsletter JSON; separate from this workflow.
 - See `CLAUDE.md` for working rules.
