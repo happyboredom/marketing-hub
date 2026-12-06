@@ -5,6 +5,8 @@
 - **Hub owner:** TODO
 - **Timezone / locale:** TODO
 - **Website:** TODO
+- **What the brand does / for whom:** TODO
+- **Template source and version this hub was created from:** TODO (URL, commit or date)
 
 ## Approvers by gate
 | Gate | Approver |

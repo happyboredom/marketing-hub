@@ -2,6 +2,10 @@
 
 Staging and planning workspace for marketing work, strategy to execution. See `README.md` for the stages. Each stage folder has its own `README.md` (exit checklist) and `CLAUDE.md` (stage rules); read the one for the stage you're working in.
 
+## First thing each session
+
+If `brand/README.md` says `TEMPLATE — unfilled` or `ONBOARDING in progress`, this hub isn't set up yet. Tell the user, and offer to run the guided onboarding (`/onboard-brand`, or follow `ONBOARDING.md`) before other work. Offer once; if they say they're maintaining the template itself or want to skip, carry on.
+
 ## Rules
 
 - **Read `brand/` before drafting.** Voice, messaging, approvers, destinations and compliance come from there. If it is still unfilled template text, say so and ask; never invent a brand's voice, claims or approvers.
