@@ -6,7 +6,7 @@
 
 ## Gate to 08 — exit criteria (approver: Approver / Program manager)
 - [ ] Launch date and time confirmed
-- [ ] Channel setup done per channel (ESP scheduled, page staged, flag configured, blog dry-run clean)
+- [ ] Channel setup done per channel (ESP scheduled, page staged, flag configured, publish rehearsal clean where the brand has one)
 - [ ] Cross-channel sequencing confirmed (landing page/site ready before traffic drivers; in-product release date set)
 - [ ] Tracking verified (UTMs, analytics events)
 - [ ] Rollback/owner on call identified

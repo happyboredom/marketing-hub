@@ -9,7 +9,7 @@ Each channel folder has:
 
 | Channel | Typical owner | Approvers beyond marketing | Publish method | Primary metrics | Relative lead time* |
 |---|---|---|---|---|---|
-| `blog` | Content | Editor | `scripts/promote.sh` → blog repo | reads, clicks to site | short |
+| `blog` | Content | Editor | Per brand (`brand/brand.md`) | reads, clicks to site | short |
 | `website` | Web / SEO | Brand, sometimes Legal | CMS or site-repo PR | organic traffic, rankings, engagement | short–medium |
 | `landing-page` | Growth / web | Brand, Legal (offers/claims) | Page builder or site-repo PR | conversion rate, cost per lead | medium |
 | `email` | Lifecycle / email | Legal/compliance (consent, claims) | ESP schedule/send | delivered, opens*, clicks, conversions, unsubscribes | short–medium |

@@ -11,7 +11,7 @@ A **project** (campaign, content series, one-off, experiment) is a folder `<slug
 ```
 01-research  →  02-strategy  →  03-planning  →  04-brief  →  05-production
    insight        objectives,       channels,       hand-off       copy, design,
-                  audience,         calendar,       to creative    assets, blog
+                  audience,         calendar,       to creative    assets
                   messaging         KPIs, budget
 
 →  06-review  →  07-scheduled  →  08-live  →  09-analysis
@@ -52,9 +52,9 @@ Read `brand/` before drafting anything. Start a project with `templates/project/
 
 Blog, website, landing page, email and in-product each have a folder in `channels/` with the asset spec, owner/approvers, QA checklist, tracking convention, and Claude rules. Plans pick channels; production builds each channel's asset under `<slug>/assets/<channel>/`; review and scheduling use that channel's checklist. See `channels/README.md`.
 
-### Blog publishing
+### Publishing
 
-The blog is the only channel with a scripted publish, and only for brands whose blog uses the edition format. Put the edition in `<slug>/assets/blog/` in the blog's edition format (`channels/blog/edition-template/`). At `07-scheduled`, `scripts/promote.sh <slug> <blog-checkout>` copies it into a local blog checkout (dry run unless `--apply`; never commits; refuses anything not in `07-scheduled/`). Commit and merge in the blog repo, then move the project to `08-live`.
+The template has no publish scripts: destinations and tooling differ per brand. Each hub's `brand/brand.md` lists where each channel publishes and how. Brand-owned helper scripts go in `scripts/brand/` (never in the shared template). Publishing is always a deliberate step at `07-scheduled`; move the project to `08-live` only after it has shipped.
 
 ## Dashboard
 
@@ -65,5 +65,4 @@ The blog is the only channel with a scripted publish, and only for brands whose 
 - `brand/` – this brand's voice, messaging, approvers, destinations, compliance
 - `channels/` – per-channel specs, QA, rules (shared defaults; tune per brand)
 - `SETUP.md` – creating a new brand hub from this template, and pulling in process updates
-- `monthly/` – legacy 2023 email-newsletter JSON from the original brand; separate from this workflow. Delete it in new brand hubs.
 - See `CLAUDE.md` for working rules.

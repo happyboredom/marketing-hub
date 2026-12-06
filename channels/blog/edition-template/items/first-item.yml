@@ -1,6 +1,0 @@
-layout: article   # hero | article | image
-title: "Article Title"
-url: "https://example.com/article"
-domain: "example.com"
-excerpt: "A short description."
-image: "https://example.com/image.jpg"

@@ -21,7 +21,7 @@
 ## Destinations by channel
 | Channel | Where it publishes | Owner | Notes |
 |---|---|---|---|
-| blog | TODO repo / checkout path / n/a | | edition format? |
+| blog | TODO CMS / repo / n/a | | required format? publish method? |
 | website | TODO CMS / repo | | |
 | landing-page | TODO | | |
 | email | TODO ESP | | |

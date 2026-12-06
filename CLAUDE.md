@@ -10,10 +10,10 @@ Staging and planning workspace for marketing work, strategy to execution. See `R
 - **Folder = status.** Never move a project forward on your own. Report the exit checklist pass/fail, ask the approver (the user), and only then `git mv`.
 - **Never record an approval or sign-off a human hasn't given.** Don't approve your own work.
 - Don't invent URLs, statistics, quotes, or metrics. Unverified items get `unverified` / `# TODO: verify` and block the gate.
-- Build assets under `<slug>/assets/<channel>/` and follow that channel's `channels/<channel>/README.md` (spec, QA) and `CLAUDE.md` (rules). Blog assets must match the blog's edition format so promotion is a copy.
+- Build assets under `<slug>/assets/<channel>/` and follow that channel's `channels/<channel>/README.md` (spec, QA) and `CLAUDE.md` (rules). Assets must match the destination's required format (see `brand/brand.md`) so publishing is a copy.
 - Multi-channel projects share one strategy and message hierarchy; adapt the message per channel, don't invent new ones.
 - Don't edit projects in `07-scheduled/` or `08-live/`; send back to `05-production/` (and re-review) or log a correction in `launch-log.md`.
-- `monthly/` is legacy; leave it alone unless asked.
+- No brand-specific scripts or formats in shared files. Brand helpers live in `scripts/brand/`, brand facts in `brand/`.
 - `dashboard/out/` is generated and gitignored; don't commit it or hand-edit it.
 - Don't create pull requests unless asked.
 
@@ -21,4 +21,4 @@ Staging and planning workspace for marketing work, strategy to execution. See `R
 
 - Slugs: lowercase, hyphenated, stable (blog slugs become URLs).
 - Keep `PROJECT.md` current: roles, and a dated log of every move and approval.
-- Start new projects from `templates/project/`; channel assets from `channels/<channel>/template.md` (blog: `channels/blog/edition-template/`).
+- Start new projects from `templates/project/`; channel assets from `channels/<channel>/template.md`.
