@@ -22,6 +22,8 @@ A project is a folder (`<slug>/`) that moves through numbered stage folders. **T
 
 Move with `git mv NN-stage/<slug> NN+1-stage/<slug>` so history follows the project. Sending a project backward (e.g. 03 → 02 after a change) is fine.
 
+Each stage folder has a `README.md` (human gate checklist) and a `CLAUDE.md` (what Claude may and must not do at that stage). Claude picks up the stage's `CLAUDE.md` automatically when working in that folder, on top of the root `CLAUDE.md`.
+
 ## Other folders
 
 - `templates/edition/` – starter `edition.md` + `items/` to copy into `02-drafting/<slug>/`
