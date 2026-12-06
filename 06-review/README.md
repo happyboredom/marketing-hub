@@ -9,7 +9,8 @@
 - [ ] Brand and legal/compliance review passed where required
 - [ ] Stakeholder sign-off recorded by name and date in `review.md`
 - [ ] All requested changes resolved or explicitly waived
-- [ ] Accessibility and link/QA check done
+- [ ] Each channel's QA checklist (`channels/<channel>/README.md`) completed and recorded in `review.md`
+- [ ] Required channel approvers signed (e.g. Product/Eng for in-product, Legal for email and landing-page offers)
 
 Move: `git mv 06-review/<slug> 07-scheduled/<slug>`
 Sending a project back a stage is normal; note why in the project's `PROJECT.md` log.

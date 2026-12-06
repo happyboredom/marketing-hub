@@ -24,7 +24,7 @@ A **project** (campaign, content series, one-off, experiment) is a folder `<slug
 | 02-strategy | Strategist / Head of Marketing | `strategy.md` |
 | 03-planning | Program manager | `plan.md` |
 | 04-brief | Program manager → Creative lead | `brief.md` |
-| 05-production | Creators | `assets/`, `blog/` |
+| 05-production | Creators | `assets/<channel>/` |
 | 06-review | Editor, brand, legal, approver | `review.md` |
 | 07-scheduled | Program manager / ops | launch checklist done |
 | 08-live | Channel owners | `launch-log.md` |
@@ -37,7 +37,7 @@ Projects accumulate artifacts as they move, so by `09-analysis/` a project folde
 ```
 <slug>/
   PROJECT.md  research.md  strategy.md  plan.md  brief.md
-  assets/  blog/  review.md  launch-log.md  results.md
+  assets/<channel>/  review.md  launch-log.md  results.md
 ```
 
 Start a project with `templates/project/` (copy into `01-research/<slug>/`). Add each stage's file from the templates as it begins.
@@ -46,11 +46,16 @@ Start a project with `templates/project/` (copy into `01-research/<slug>/`). Add
 
 `git mv NN-stage/<slug> NN+1-stage/<slug>` after approval, and log the move in `PROJECT.md`. Going backward is normal (e.g. review → production); note why.
 
-## Blog channel
+## Channels
 
-If a project publishes to the blog, put the edition in `<slug>/blog/` in the blog's edition format (`templates/blog-edition/`: `edition.md` + `items/*.yml`). At `07-scheduled`, `scripts/promote.sh <slug> <blog-checkout>` copies it into a local blog checkout (dry run unless `--apply`; never commits; refuses anything not in `07-scheduled/`). Commit and merge in the blog repo, then move the project to `08-live`.
+Blog, website, landing page, email and in-product each have a folder in `channels/` with the asset spec, owner/approvers, QA checklist, tracking convention, and Claude rules. Plans pick channels; production builds each channel's asset under `<slug>/assets/<channel>/`; review and scheduling use that channel's checklist. See `channels/README.md`.
+
+### Blog publishing
+
+The blog is the only channel with a scripted publish. Put the edition in `<slug>/assets/blog/` in the blog's edition format (`channels/blog/edition-template/`). At `07-scheduled`, `scripts/promote.sh <slug> <blog-checkout>` copies it into a local blog checkout (dry run unless `--apply`; never commits; refuses anything not in `07-scheduled/`). Commit and merge in the blog repo, then move the project to `08-live`.
 
 ## Other
 
+- `channels/` – per-channel specs, QA, rules
 - `monthly/` – legacy 2023 email-newsletter JSON; separate from this workflow.
 - See `CLAUDE.md` for working rules.

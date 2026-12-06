@@ -1,0 +1,12 @@
+# Landing page — <name>
+- Goal / conversion event:
+- Audience & traffic source(s):
+- Headline / subhead:
+- Hero (image/video):
+- Proof (with sources):
+- Offer & CTA:
+- Form fields / consent text:
+- Thank-you page / follow-up:
+- Variants (hypothesis, metric, duration):
+- Indexing: index | noindex
+- Tracking (UTMs, events):

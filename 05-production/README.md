@@ -2,12 +2,12 @@
 
 **Owner role:** Creators: writer, designer, developer
 **Inputs:** `brief.md`.
-**Produces:** assets/ (copy, design, pages) and, for the blog, `blog/` in edition format
+**Produces:** `assets/<channel>/` per deliverable, each following that channel's spec in `channels/<channel>/`
 
 ## Gate to 06 — exit criteria (approver: Reviewer)
 - [ ] Every deliverable in the brief exists in final-candidate form
 - [ ] URLs, links and facts verified; no `TODO` markers
-- [ ] Blog edition (if any) matches the format in `templates/blog-edition/`
+- [ ] Each asset matches its channel spec (`channels/<channel>/template.md`) and the channel QA checklist is pre-checked
 - [ ] Creator self-check against the brief done
 - [ ] Creator hands off for review (`review.md` started)
 

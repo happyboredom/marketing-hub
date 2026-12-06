@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Publish a project's blog edition (<slug>/blog/) from 07-scheduled into a blog checkout into a local checkout of the blog.
+# Publish a project's blog edition (<slug>/assets/blog/) from 07-scheduled into a blog checkout into a local checkout of the blog.
 # Usage: scripts/promote.sh <slug> <blog-checkout-path> [--apply]
 # Dry run unless --apply is given. Never commits or pushes.
 set -euo pipefail
@@ -8,7 +8,7 @@ slug="${1:-}"; blog="${2:-}"; apply="${3:-}"
 [ -n "$slug" ] && [ -n "$blog" ] || { echo "usage: $0 <slug> <blog-path> [--apply]" >&2; exit 2; }
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
-src="$root/07-scheduled/$slug/blog"
+src="$root/07-scheduled/$slug/assets/blog"
 [ -d "$src" ] || { echo "no blog assets in 07-scheduled (not approved yet?): $src" >&2; exit 1; }
 [ -d "$blog/_editions" ] || { echo "not a blog checkout: $blog" >&2; exit 1; }
 

@@ -1,0 +1,12 @@
+# Email — <name>
+- Type: one-off | newsletter | lifecycle step
+- Segment / suppression:
+- From name / address:
+- Subject (+ alternates):
+- Preheader:
+- Body:
+- Primary CTA + link:
+- Plain-text version:
+- Send date/time + timezone:
+- A/B plan:
+- Tracking (UTMs):

@@ -1,0 +1,12 @@
+# Website change — <page>
+- URL:
+- Change type: new | edit | redirect | retire
+- Target keyword / intent:
+- Title tag (~60):
+- Meta description (~155):
+- H1:
+- Copy:
+- Internal links (in / out):
+- Images + alt text:
+- Structured data:
+- Redirects:
