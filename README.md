@@ -1,41 +1,56 @@
-# newsletters
+# Marketing workspace
 
-Staging and ideation area. Work happens here first; finished editions are **promoted** to the blog ([happyboredom.github.io](https://github.com/happyboredom/happyboredom.github.io)). Nothing here publishes by itself.
+Staging and planning area for marketing work, from first insight to measured results. Work happens here; the blog ([happyboredom.github.io](https://github.com/happyboredom/happyboredom.github.io)) is one of the channels it publishes to. Nothing here publishes by itself.
 
-## Stages
+## How it works
 
-A project is a folder (`<slug>/`) that moves through numbered stage folders. **The folder it sits in is its status.** Before every move there's a review gate; don't move it until it's approved.
+A **project** (campaign, content series, one-off, experiment) is a folder `<slug>/` that moves through numbered stage folders. **The folder it sits in is its status.** Each stage has an owner role and exit criteria; a project moves only when that stage's approver signs off.
 
 ```
-01-ideas/      →  02-drafting/   →  03-ready/      →  04-promoted/
- rough notes      building the      approved,         live on the blog
-                  edition           awaiting publish  (archive)
-        ▲ gate:           ▲ gate:           ▲ gate:
-        approve idea      review content    approve publishing
+01-research  →  02-strategy  →  03-planning  →  04-brief  →  05-production
+   insight        objectives,       channels,       hand-off       copy, design,
+                  audience,         calendar,       to creative    assets, blog
+                  messaging         KPIs, budget
+
+→  06-review  →  07-scheduled  →  08-live  →  09-analysis
+    editorial,     approved,         shipped      results vs. KPIs,
+    brand, legal,  queued, tracking                learnings → 01-research
+    sign-off       verified
 ```
 
-| Move | Gate | Checklist lives in |
+| Stage | Owner role | Produces |
 |---|---|---|
-| 01 → 02 | Approve the idea | `01-ideas/README.md` |
-| 02 → 03 | Review the content | `02-drafting/README.md` |
-| 03 → 04 | Approve publishing, run promote, merge on blog | `03-ready/README.md` |
+| 01-research | Analyst | `research.md` |
+| 02-strategy | Strategist / Head of Marketing | `strategy.md` |
+| 03-planning | Program manager | `plan.md` |
+| 04-brief | Program manager → Creative lead | `brief.md` |
+| 05-production | Creators | `assets/`, `blog/` |
+| 06-review | Editor, brand, legal, approver | `review.md` |
+| 07-scheduled | Program manager / ops | launch checklist done |
+| 08-live | Channel owners | `launch-log.md` |
+| 09-analysis | Analyst | `results.md` |
 
-Move with `git mv NN-stage/<slug> NN+1-stage/<slug>` so history follows the project. Sending a project backward (e.g. 03 → 02 after a change) is fine.
+Each stage folder has a `README.md` (owner, inputs, outputs, exit checklist) and a `CLAUDE.md` (what Claude may and must not do there). One person can hold several roles; the gates still apply.
 
-Each stage folder has a `README.md` (human gate checklist) and a `CLAUDE.md` (what Claude may and must not do at that stage). Claude picks up the stage's `CLAUDE.md` automatically when working in that folder, on top of the root `CLAUDE.md`.
-
-## Other folders
-
-- `templates/edition/` – starter `edition.md` + `items/` to copy into `02-drafting/<slug>/`
-- `scripts/promote.sh` – copies a project from `03-ready/` into a local blog checkout. Dry run unless `--apply`; never commits. Refuses anything not in `03-ready/`.
-- `monthly/` – legacy 2023 email JSON; separate from this workflow.
-
-## Edition format (mirrors the blog)
+Projects accumulate artifacts as they move, so by `09-analysis/` a project folder holds the whole story:
 
 ```
 <slug>/
-  edition.md        front matter: layout, title, date, items[]
-  items/<key>.yml   layout (hero|article|image), title, url, domain, excerpt, image
+  PROJECT.md  research.md  strategy.md  plan.md  brief.md
+  assets/  blog/  review.md  launch-log.md  results.md
 ```
 
-`<slug>` becomes the blog URL (`/editions/<slug>/`) and data folder name; keep it lowercase-hyphenated and stable. See `CLAUDE.md` for working rules.
+Start a project with `templates/project/` (copy into `01-research/<slug>/`). Add each stage's file from the templates as it begins.
+
+## Moving projects
+
+`git mv NN-stage/<slug> NN+1-stage/<slug>` after approval, and log the move in `PROJECT.md`. Going backward is normal (e.g. review → production); note why.
+
+## Blog channel
+
+If a project publishes to the blog, put the edition in `<slug>/blog/` in the blog's edition format (`templates/blog-edition/`: `edition.md` + `items/*.yml`). At `07-scheduled`, `scripts/promote.sh <slug> <blog-checkout>` copies it into a local blog checkout (dry run unless `--apply`; never commits; refuses anything not in `07-scheduled/`). Commit and merge in the blog repo, then move the project to `08-live`.
+
+## Other
+
+- `monthly/` – legacy 2023 email-newsletter JSON; separate from this workflow.
+- See `CLAUDE.md` for working rules.
