@@ -64,5 +64,6 @@ The template has no publish scripts: destinations and tooling differ per brand. 
 
 - `brand/` – this brand's voice, messaging, approvers, destinations, compliance
 - `channels/` – per-channel specs, QA, rules (shared defaults; tune per brand)
+- `ONBOARDING.md` – the guided interview an agent runs on a fresh hub (`/onboard-brand`)
 - `SETUP.md` – creating a new brand hub from this template, and pulling in process updates
 - See `CLAUDE.md` for working rules.
