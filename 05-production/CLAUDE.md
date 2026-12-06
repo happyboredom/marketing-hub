@@ -3,8 +3,8 @@
 Owner role: Creators: writer, designer, developer. The exit checklist is in `README.md`; the project record is `PROJECT.md`.
 
 ## You may
-- Draft copy, assemble edition files, verify links, check against the brief and brand guidelines.
-- Create or update this stage's output: assets/ (copy, design, pages) and, for the blog, `blog/` in edition format.
+- Draft copy, assemble files in the destination's format, verify links, check against the brief and brand guidelines.
+- Create or update this stage's output: assets/ (copy, design, pages).
 - Update the `PROJECT.md` log.
 
 ## You must not

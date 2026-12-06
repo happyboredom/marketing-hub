@@ -1,7 +1,7 @@
 # Channel: email
 
 Owner: Lifecycle / email. Approvers: Legal/compliance for consent, claims, offers.
-Asset location: `<slug>/assets/email/` — one file per email (`template.md`). The legacy `monthly/` JSON is a reference for a block-based email template if useful.
+Asset location: `<slug>/assets/email/` — one file per email (`template.md`).
 Publish: schedule/send in the ESP; record send time, segment and suppression lists.
 
 ## What the spec must contain

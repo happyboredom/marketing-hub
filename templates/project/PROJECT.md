@@ -21,3 +21,5 @@
 | Date | Event | By |
 |---|---|---|
 | YYYY-MM-DD | Created in 01-research | |
+
+Log convention (the dashboard reads this): one row per event, ISO date, and for stage moves write `Moved 03-planning → 04-brief` (the arrow and `NN-stage` names matter). Record approvals as `Approved by <name>: <gate>`. Launches are the move into `08-live`.
