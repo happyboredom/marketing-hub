@@ -13,6 +13,8 @@ This repo is the **staging and ideation area** for newsletters. Finished edition
 ## Conventions
 
 - Slugs: lowercase, hyphenated, stable (they become URLs).
+- Folder = status. Stages: `01-ideas` → `02-drafting` → `03-ready` → `04-promoted`. Move projects with `git mv`, and only after the user approves that stage's gate (checklists in each stage's README). Never move a project forward on your own.
 - Draft date is the intended publish date (`YYYY-MM-DD`); promotion names the blog file `<date>-<slug>.md`.
-- One idea per file in `ideas/`, named `YYYY-MM-DD-short-name.md`, unless using `ideas/inbox.md`.
-- Mark a draft `ready: true` in `edition.md` only after the user signs off.
+- Each project is a folder `<slug>/` in its stage; ideas start as `01-ideas/<slug>/notes.md`.
+- Start drafts from `templates/edition/`.
+- Don't edit projects in `03-ready/`; move back to `02-drafting/` first.

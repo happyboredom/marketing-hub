@@ -1,37 +1,39 @@
 # newsletters
 
-Staging and ideation area for newsletters. Work happens here first; finished editions are **promoted** to the blog ([happyboredom.github.io](https://github.com/happyboredom/happyboredom.github.io)). Nothing here publishes anything by itself.
+Staging and ideation area. Work happens here first; finished editions are **promoted** to the blog ([happyboredom.github.io](https://github.com/happyboredom/happyboredom.github.io)). Nothing here publishes by itself.
 
-## Layout
+## Stages
 
-| Path | Purpose |
-|---|---|
-| `ideas/` | Inbox. Loose topics, links, angles. One file per idea, or one running `inbox.md`. Low ceremony. |
-| `drafts/<slug>/` | An edition in progress, in the blog's exact format (see below). |
-| `drafts/_template/` | Copy this to start a new draft. |
-| `promoted/` | Archive of drafts that have been copied to the blog. |
-| `monthly/` | Existing email-newsletter JSON (2023). Untouched; separate from the blog workflow. |
-| `scripts/promote.sh` | Copies a draft into a local checkout of the blog. Dry-run by default. |
-
-## Workflow
-
-1. **Capture** – drop anything interesting in `ideas/`. No format required.
-2. **Shape** – when an idea has legs, copy `drafts/_template/` to `drafts/<slug>/`. Pick links, write excerpts, set the target date.
-3. **Review** – iterate on the draft in this repo (branches/PRs here are fine). Set `ready: true` in `edition.md` when it's done.
-4. **Promote** – run `scripts/promote.sh <slug> <path-to-blog-checkout>` (dry run), then add `--apply`. This writes into the blog checkout; review the diff and commit/PR **there**.
-5. **Archive** – `git mv drafts/<slug> promoted/<slug>` here so the staging area only holds live work.
-
-## Draft format (mirrors the blog)
+A project is a folder (`<slug>/`) that moves through numbered stage folders. **The folder it sits in is its status.** Before every move there's a review gate; don't move it until it's approved.
 
 ```
-drafts/<slug>/
-  edition.md        # front matter: layout, title, date, items[]; optional body
-  items/<key>.yml   # one per item: layout, title, url, domain, excerpt, image
+01-ideas/      →  02-drafting/   →  03-ready/      →  04-promoted/
+ rough notes      building the      approved,         live on the blog
+                  edition           awaiting publish  (archive)
+        ▲ gate:           ▲ gate:           ▲ gate:
+        approve idea      review content    approve publishing
 ```
 
-- `items` in `edition.md` sets which articles appear and their order; each key must match a file in `items/`.
-- Item `layout` is one of `hero`, `article`, `image`.
-- The `ready` key is staging-only; the promote script strips it.
-- `<slug>` becomes the blog URL (`/editions/<slug>/`) and the data folder name, so keep it lowercase-hyphenated and stable.
+| Move | Gate | Checklist lives in |
+|---|---|---|
+| 01 → 02 | Approve the idea | `01-ideas/README.md` |
+| 02 → 03 | Review the content | `02-drafting/README.md` |
+| 03 → 04 | Approve publishing, run promote, merge on blog | `03-ready/README.md` |
 
-See `CLAUDE.md` for working conventions when using Claude on this repo.
+Move with `git mv NN-stage/<slug> NN+1-stage/<slug>` so history follows the project. Sending a project backward (e.g. 03 → 02 after a change) is fine.
+
+## Other folders
+
+- `templates/edition/` – starter `edition.md` + `items/` to copy into `02-drafting/<slug>/`
+- `scripts/promote.sh` – copies a project from `03-ready/` into a local blog checkout. Dry run unless `--apply`; never commits. Refuses anything not in `03-ready/`.
+- `monthly/` – legacy 2023 email JSON; separate from this workflow.
+
+## Edition format (mirrors the blog)
+
+```
+<slug>/
+  edition.md        front matter: layout, title, date, items[]
+  items/<key>.yml   layout (hero|article|image), title, url, domain, excerpt, image
+```
+
+`<slug>` becomes the blog URL (`/editions/<slug>/`) and data folder name; keep it lowercase-hyphenated and stable. See `CLAUDE.md` for working rules.
