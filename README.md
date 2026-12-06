@@ -1,6 +1,8 @@
 # Marketing workspace
 
-Staging and planning area for marketing work, from first insight to measured results. Work happens here; the blog ([happyboredom.github.io](https://github.com/happyboredom/happyboredom.github.io)) is one of the channels it publishes to. Nothing here publishes by itself.
+Staging and planning area for marketing work, from first insight to measured results. Work happens here; the brand's blog, site, email platform and so on are the channels it publishes to. Nothing here publishes by itself.
+
+**This repo is a brand-neutral template.** One copy per brand or client; see `SETUP.md`. Everything brand-specific (voice, messaging, approvers, destinations, compliance) lives in `brand/`; the process, stages, and channel specs are shared.
 
 ## How it works
 
@@ -40,7 +42,7 @@ Projects accumulate artifacts as they move, so by `09-analysis/` a project folde
   assets/<channel>/  review.md  launch-log.md  results.md
 ```
 
-Start a project with `templates/project/` (copy into `01-research/<slug>/`). Add each stage's file from the templates as it begins.
+Read `brand/` before drafting anything. Start a project with `templates/project/` (copy into `01-research/<slug>/`). Add each stage's file from the templates as it begins.
 
 ## Moving projects
 
@@ -52,10 +54,16 @@ Blog, website, landing page, email and in-product each have a folder in `channel
 
 ### Blog publishing
 
-The blog is the only channel with a scripted publish. Put the edition in `<slug>/assets/blog/` in the blog's edition format (`channels/blog/edition-template/`). At `07-scheduled`, `scripts/promote.sh <slug> <blog-checkout>` copies it into a local blog checkout (dry run unless `--apply`; never commits; refuses anything not in `07-scheduled/`). Commit and merge in the blog repo, then move the project to `08-live`.
+The blog is the only channel with a scripted publish, and only for brands whose blog uses the edition format. Put the edition in `<slug>/assets/blog/` in the blog's edition format (`channels/blog/edition-template/`). At `07-scheduled`, `scripts/promote.sh <slug> <blog-checkout>` copies it into a local blog checkout (dry run unless `--apply`; never commits; refuses anything not in `07-scheduled/`). Commit and merge in the blog repo, then move the project to `08-live`.
+
+## Dashboard
+
+`python3 scripts/dashboard.py` builds a self-contained HTML overview: where every project sits in the pipeline, and a year/month history of what moved, launched and was approved. Pass several hub checkouts to get one portfolio view across brands. See `dashboard/README.md`.
 
 ## Other
 
-- `channels/` – per-channel specs, QA, rules
-- `monthly/` – legacy 2023 email-newsletter JSON; separate from this workflow.
+- `brand/` – this brand's voice, messaging, approvers, destinations, compliance
+- `channels/` – per-channel specs, QA, rules (shared defaults; tune per brand)
+- `SETUP.md` – creating a new brand hub from this template, and pulling in process updates
+- `monthly/` – legacy 2023 email-newsletter JSON from the original brand; separate from this workflow. Delete it in new brand hubs.
 - See `CLAUDE.md` for working rules.

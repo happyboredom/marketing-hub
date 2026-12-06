@@ -3,7 +3,8 @@
 Owner: Content. Approver: Editor.
 Asset location: `<slug>/assets/blog/` with `edition.md` + `items/*.yml` (`edition-template/`).
 Publish: `scripts/promote.sh <slug> <blog-checkout>` at `07-scheduled` (dry run, then `--apply`), commit and merge in the blog repo.
-Format rules: blog repo `CLAUDE.md` "Editions" — item layouts `hero | article | image`; every key in `items:` has a matching YAML.
+Applies only if the brand's blog uses the edition format; otherwise treat the blog like `website`. Blog checkout/repo is listed in `brand/brand.md`.
+Format rules: the blog repo's `CLAUDE.md` "Editions" — item layouts `hero | article | image`; every key in `items:` has a matching YAML.
 
 ## QA checklist
 - [ ] `items:` matches files; layouts valid; date and slug final

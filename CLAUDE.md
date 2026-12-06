@@ -4,7 +4,9 @@ Staging and planning workspace for marketing work, strategy to execution. See `R
 
 ## Rules
 
-- **Do not modify the blog repo** unless the user explicitly asks. Publishing is a deliberate step at `07-scheduled`.
+- **Read `brand/` before drafting.** Voice, messaging, approvers, destinations and compliance come from there. If it is still unfilled template text, say so and ask; never invent a brand's voice, claims or approvers.
+- **One brand per repo.** Never copy content, names or data from another brand's hub into this one.
+- **Do not modify the brand's blog/site repos** unless the user explicitly asks. Publishing is a deliberate step at `07-scheduled`.
 - **Folder = status.** Never move a project forward on your own. Report the exit checklist pass/fail, ask the approver (the user), and only then `git mv`.
 - **Never record an approval or sign-off a human hasn't given.** Don't approve your own work.
 - Don't invent URLs, statistics, quotes, or metrics. Unverified items get `unverified` / `# TODO: verify` and block the gate.
@@ -12,6 +14,7 @@ Staging and planning workspace for marketing work, strategy to execution. See `R
 - Multi-channel projects share one strategy and message hierarchy; adapt the message per channel, don't invent new ones.
 - Don't edit projects in `07-scheduled/` or `08-live/`; send back to `05-production/` (and re-review) or log a correction in `launch-log.md`.
 - `monthly/` is legacy; leave it alone unless asked.
+- `dashboard/out/` is generated and gitignored; don't commit it or hand-edit it.
 - Don't create pull requests unless asked.
 
 ## Conventions

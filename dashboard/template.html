@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marketing dashboard</title>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1d1d1b;--mute:#6b6b66;--line:#e2e2dc;--accent:#2f5bd8;--warn:#b4540a;--bad:#b3261e;--ok:#1f7a45}
+@media(prefers-color-scheme:dark){:root{--bg:#161615;--card:#201f1e;--ink:#ecebe6;--mute:#a09f98;--line:#33322f;--accent:#8aa8ff;--warn:#f0a35e;--bad:#ff8a80;--ok:#6fd09a}}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card)}
+h1{font-size:16px;margin:0}.sp{flex:1}.mute{color:var(--mute)}
+nav button,select{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:6px;padding:5px 12px;cursor:pointer}
+nav button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+main{padding:20px}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(210px,1fr);gap:12px;overflow-x:auto;padding-bottom:8px}
+.col{background:color-mix(in srgb,var(--card) 60%,transparent);border:1px solid var(--line);border-radius:8px;padding:10px;min-height:120px}
+.col h3{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;display:flex;justify-content:space-between;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:9px 10px;margin-bottom:8px}
+.card b{display:block}.row{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:5px;font-size:12px;color:var(--mute)}
+.chip{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;border:1px solid currentColor}
+.flag{font-weight:600}.flag.late{color:var(--bad)}.flag.stale{color:var(--warn)}.flag.warn{color:var(--warn)}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px}.stat{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 16px}.stat b{font-size:22px;display:block}
+.bars{display:flex;align-items:flex-end;gap:6px;height:90px;margin:8px 0 22px;padding:0 4px;border-bottom:1px solid var(--line)}
+.bar{flex:1;max-width:60px;text-align:center;font-size:11px;color:var(--mute);display:flex;flex-direction:column;justify-content:flex-end;height:100%;cursor:pointer}
+.bar i{display:block;background:var(--accent);opacity:.75;border-radius:3px 3px 0 0;min-height:2px}.bar.sel i{opacity:1}
+.month{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:12px}
+.month>h3{margin:0;padding:10px 14px;font-size:14px;display:flex;gap:12px;align-items:baseline;border-bottom:1px solid var(--line)}
+.ev{display:grid;grid-template-columns:90px 1fr auto;gap:10px;padding:7px 14px;border-bottom:1px solid var(--line)}.ev:last-child{border:0}
+.ev.live{background:color-mix(in srgb,var(--ok) 10%,transparent)}.ev.live .what::before{content:"🚀 "}
+.empty{padding:40px;text-align:center;color:var(--mute)}
+</style></head><body>
+<header><h1>Marketing dashboard</h1>
+<nav><button id="t-pipe" aria-pressed="true">Pipeline</button> <button id="t-hist" aria-pressed="false">History</button></nav>
+<label class="mute">Brand <select id="brand"></select></label>
+<label class="mute" id="yl" hidden>Year <select id="year"></select></label>
+<span class="sp"></span><span class="mute" id="gen"></span></header>
+<main id="m"></main>
+<script>
+const DATA = /*__DATA__*/null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const pl = (n,w) => `${n} ${w}${n===1?"":"s"}`;
+const hue = s => [...s].reduce((h,c)=>(h*31+c.charCodeAt(0))%360,7);
+const chip = b => `<span class="chip" style="color:hsl(${hue(b)} 55% 42%)">${esc(b)}</span>`;
+let tab = "pipe", brand = "", year = "";
+const hubs = DATA.hubs;
+const projects = () => hubs.flatMap(h => h.projects.map(p => ({...p, brand: h.brand}))).filter(p => !brand || p.brand === brand);
+const events = () => hubs.flatMap(h => h.events.map(e => ({...e, brand: h.brand}))).filter(e => !brand || e.brand === brand);
+
+function pipeline() {
+  const ps = projects();
+  const names = [...new Set(hubs.filter(h => !brand || h.brand === brand).flatMap(h => h.stages))].sort();
+  const act = ps.filter(p => +p.stage.slice(0,2) < 8);
+  let h = `<div class="stats"><div class="stat"><b>${act.length}</b>in progress</div>
+    <div class="stat"><b>${ps.filter(p=>p.stage.startsWith("07")).length}</b>scheduled</div>
+    <div class="stat"><b>${ps.filter(p=>p.stage.startsWith("08")).length}</b>live</div>
+    <div class="stat"><b style="color:var(--bad)">${ps.filter(p=>p.late).length}</b>past target launch</div>
+    <div class="stat"><b style="color:var(--warn)">${ps.filter(p=>p.stale).length}</b>no update in a while</div></div>`;
+  if (!ps.length) return h + `<div class="empty">No projects yet. Copy <code>templates/project/</code> into <code>01-research/&lt;slug&gt;/</code>.</div>`;
+  h += `<div class="board">` + names.map(n => {
+    const col = ps.filter(p => p.stage === n);
+    return `<section class="col"><h3><span>${esc(n)}</span><span>${col.length}</span></h3>` + col.map(p => `
+      <div class="card"><b>${esc(p.name)}</b>
+      <div class="row">${hubs.length>1?chip(p.brand):""}${p.type?`<span>${esc(p.type)}</span>`:""}${p.channels.map(c=>`<span class="chip">${esc(c)}</span>`).join("")}</div>
+      <div class="row">${p.target?`<span>target ${esc(p.target)}</span>`:""}${p.owner?`<span>${esc(p.owner)}</span>`:""}
+      ${p.late?`<span class="flag late">⚠ past target</span>`:""}${p.stale?`<span class="flag stale">⏱ ${p.idle_days}d idle</span>`:""}
+      ${p.warnings.map(w=>`<span class="flag warn">⚑ ${esc(w)}</span>`).join("")}</div></div>`).join("") + `</section>`;
+  }).join("") + `</div>`;
+  return h;
+}
+
+function history() {
+  const ev = events();
+  if (!ev.length) return `<div class="empty">No dated log entries yet. Projects record them in their <code>PROJECT.md</code> log.</div>`;
+  const years = [...new Set(ev.map(e => e.date.slice(0,4)))].sort().reverse();
+  if (!years.includes(year)) year = years[0];
+  $("year").innerHTML = years.map(y => `<option ${y===year?"selected":""}>${y}</option>`).join("");
+  const ye = ev.filter(e => e.date.startsWith(year));
+  const by = m => ye.filter(e => +e.date.slice(5,7) === m);
+  const max = Math.max(1, ...MONTHS.map((_,i) => by(i+1).length));
+  let h = `<div class="stats"><div class="stat"><b>${new Set(ye.map(e=>e.brand+e.slug)).size}</b>projects active in ${year}</div>
+    <div class="stat"><b>${ye.filter(e=>e.live).length}</b>launched</div><div class="stat"><b>${ye.length}</b>logged events</div></div>
+    <div class="bars">${MONTHS.map((n,i)=>`<a class="bar" href="#m${i+1}" title="${n}: ${by(i+1).length} events"><i style="height:${by(i+1).length/max*100}%"></i>${n.slice(0,3)}</a>`).join("")}</div>`;
+  for (let m = 12; m >= 1; m--) {
+    const me = by(m).sort((a,b) => b.date.localeCompare(a.date));
+    if (!me.length) continue;
+    const launched = me.filter(e => e.live).length;
+    h += `<section class="month" id="m${m}"><h3>${MONTHS[m-1]} ${year}<span class="mute">${pl(new Set(me.map(e=>e.brand+e.slug)).size,"project")} · ${pl(me.length,"event")}${launched?` · ${launched} launched`:""}</span></h3>` +
+      me.map(e => `<div class="ev${e.live?" live":""}"><span class="mute">${esc(e.date)}</span>
+        <span class="what"><b>${esc(e.name)}</b> — ${esc(e.event)}${e.by?` <span class="mute">(${esc(e.by)})</span>`:""}</span>${hubs.length>1?chip(e.brand):"<span></span>"}</div>`).join("") + `</section>`;
+  }
+  return h;
+}
+
+function render() {
+  $("t-pipe").setAttribute("aria-pressed", tab==="pipe"); $("t-hist").setAttribute("aria-pressed", tab==="hist");
+  $("yl").hidden = tab !== "hist";
+  $("m").innerHTML = tab === "pipe" ? pipeline() : history();
+}
+$("brand").innerHTML = `<option value="">All (${hubs.length})</option>` + hubs.map(h => `<option>${esc(h.brand)}</option>`).join("");
+$("brand").hidden = hubs.length < 2; $("brand").parentElement.hidden = hubs.length < 2;
+$("brand").onchange = e => { brand = e.target.value; render(); };
+$("year").onchange = e => { year = e.target.value; render(); };
+$("t-pipe").onclick = () => { tab = "pipe"; render(); };
+$("t-hist").onclick = () => { tab = "hist"; render(); };
+$("gen").textContent = "Generated " + DATA.generated;
+render();
+</script></body></html>
